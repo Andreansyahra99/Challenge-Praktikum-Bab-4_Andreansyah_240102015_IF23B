@@ -15,9 +15,7 @@
     <title>
         @yield('title', 'Toko App') — {{ config('app.name') }}
     </title>
-
-
-    {{-- CSS --}}
+   {{-- CSS --}}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
@@ -115,7 +113,7 @@
 
 
                     <li class="nav-item">
-<a
+                        <a
                             class="nav-link {{ request()->routeIs('products.*') ? 'active' : '' }}"
                             href="{{ route('products.index') }}"
                         >
@@ -149,8 +147,6 @@
                             class="form-control"
                             name="search"
                             placeholder="Cari produk..."
-
-
                             value="{{ request('search') }}"
                         >
 
@@ -174,9 +170,11 @@
 
                             <span class="d-none d-md-inline">
                                 {{ auth()->user()->name }}
-                            </span>
+                         </span>
                         </button>
-<ul class="dropdown-menu dropdown-menu-end shadow border-0">
+
+
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0">
 
 
                             <li class="px-3 py-2 border-bottom">
@@ -223,11 +221,15 @@
                         </ul>
                     </div>
                 @else
-                <a href="{{ route('login') }}" class="btn btn-outline-light btn-sm">
-                    <i class="bi bi-box-arrow-in-right me-1"></i>
-                    Login
-                </a>
- @endauth --}}
+                    <a
+                        href="{{ route('login') }}"
+                        class="btn btn-outline-light btn-sm"
+                    >
+                        <i class="bi bi-box-arrow-in-right me-1"></i>
+                        Login
+                    </a>
+                @endauth --}}
+
 
             </div>
         </div>
@@ -250,7 +252,7 @@
             @if (session($key))
                 <div
                     class="alert alert-{{ $class }} alert-dismissible fade show shadow-sm border-0 mb-3"
-                    role="alert"
+                   role="alert"
                 >
                     <i class="bi bi-{{
                         $key === 'success'
@@ -264,7 +266,9 @@
 
 
                     {{ session($key) }}
-<button
+
+
+                    <button
                         type="button"
                         class="btn-close"
                         data-bs-dismiss="alert"
@@ -308,9 +312,9 @@
 
 
     {{-- JS --}}
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     {{-- Tambahan JS per halaman --}}
     @stack('scripts')
 

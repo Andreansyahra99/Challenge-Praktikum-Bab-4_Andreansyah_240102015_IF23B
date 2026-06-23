@@ -73,3 +73,5 @@ Route::redirect('/old-url', '/new-url', 301);
 Route::fallback(function () {
     return response()->view('errors.404', [], 404);
 });
+
+

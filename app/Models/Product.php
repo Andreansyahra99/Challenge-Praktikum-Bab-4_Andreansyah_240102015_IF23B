@@ -1,7 +1,7 @@
 <?php
 // app/Models/Product.php
-namespace App\Models;
 
+namespace App\Models;
 use App\Enums\ProductStatus;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -20,14 +20,14 @@ class Product extends Model
         'price', 'stock', 'image', 'status', 'is_featured',
     ];
 
-
-    protected $casts = [
-    'price'       => 'decimal:2',
-    'stock'       => 'integer',
-    'is_featured' => 'boolean',
-    'status'      => ProductStatus::class, // ← Cast ke Enum!
-
+   protected $casts = [
+        'price'       => 'decimal:2',
+        'stock'       => 'integer',
+        'is_featured' => 'boolean',
+        'status'      => ProductStatus::class, // ← Cast ke Enum!
     ];
+
+
 
 
     // ── Relationship ──────────────────────────────────────────
@@ -68,3 +68,4 @@ class Product extends Model
         );
     }
 }
+

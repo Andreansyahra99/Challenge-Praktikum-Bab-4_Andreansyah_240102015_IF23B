@@ -48,9 +48,7 @@
                         <td class="py-3 fw-semibold">{{ $category->name }}</td>
                         <td class="py-3 text-muted small">{{ $category->slug }}</td>
                         <td class="py-3 text-muted small">
-                            {{ $category->description
-                                ? \Illuminate\Support\Str::limit($category->description, 50)
-                                : '-' }}
+                            {{ $category->description ? Str::limit($category->description, 50) : '-' }}
                         </td>
                         <td class="py-3 text-center">
                             <span class="badge bg-primary">
@@ -70,6 +68,7 @@
                                     class="btn btn-sm btn-outline-warning" title="Edit">
                                     <i class="bi bi-pencil"></i>
                                 </a>
+                                {{-- Tombol Hapus: trigger Bootstrap Modal --}}
                                 <button type="button"
                                     class="btn btn-sm btn-outline-danger"
                                     title="Hapus"
@@ -146,11 +145,13 @@
 
 @push('scripts')
 <script>
+    // Isi modal dengan data kategori yang dipilih
     const modalHapus = document.getElementById('modalHapus');
     modalHapus.addEventListener('show.bs.modal', function (e) {
-        const btn  = e.relatedTarget;
-        const id   = btn.getAttribute('data-id');
-        const name = btn.getAttribute('data-name');
+        const btn     = e.relatedTarget;
+        const id      = btn.getAttribute('data-id');
+        const name    = btn.getAttribute('data-name');
+
         document.getElementById('namaKategori').textContent = name;
         document.getElementById('formHapus').action = `/categories/${id}`;
     });
